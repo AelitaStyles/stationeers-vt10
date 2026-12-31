@@ -1,0 +1,11 @@
+root = true
+
+[*.cs]
+indent_style = tab
+
+# Generated / decompiled reference code excluded from analysis
+[**/VersionInfo.g.cs]
+generated_code = true
+
+[Game/**]
+generated_code = true

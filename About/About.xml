@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ModMetadata
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+>
+	<ModID>stationeers-vt10</ModID>
+	<Name>VT10</Name>
+	<Author>Snowy</Author>
+	<Version>1.0.0</Version>
+	<Description>[h1]VT10[/h1]
+
+		Adds programmable serial terminals for Computers and Consoles that you can drive straight from IC10, with clickable soft-keys, typed commands, and long strings. Works standalone in singleplayer and multiplayer.
+
+		[h2]Features[/h2]
+		[list]
+		[*][b]Motherboard (VT10):[/b] Crafted in the Tier 1 Electronics Printer for Computers. Gives you a 40x14 terminal screen, six clickable soft-keys (F1 to F6), a command prompt, and a quick-clear button.
+		[*][b]Circuitboard (VT08):[/b] Crafted in the Tier 1 Electronics Printer for Consoles. Gives you a compact 32x10 terminal screen, six clickable soft-keys (F1 to F6), and a quick-clear button.
+		[*][b]Two-Way IC10 Control:[/b] Write text, formatted numbers, progress bars, text colours, and inverse highlights anywhere on screen with put, label F1 to F6 on the fly, and read soft-key clicks, typed commands, and numeric arguments back with get (plus l/s shorthand).
+		[*][b]Long STR("...") Strings:[/b] Short strings up to 6 characters behave just like vanilla, so existing chips and LEDs are unaffected. Longer strings up to 256 characters (with \n and \t) let you print full lines, status readouts, and menus without stitching chunks together.
+		[*][b]In-Game Stationpedia Guide:[/b] Includes a full Stationpedia page covering every port, logic shorthand, and a working example IC10 script.
+		[/list]
+
+		[h2]Optional Mod Support[/h2]
+		[list]
+		[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3867249933]Bureaucracy[/url]:[/b] Adds a live VT10 terminal app to the PC Motherboard on desktop Computers.
+		[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3408132778]Large Consoles[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3856386266]More Large Consoles[/url] &amp; [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3755414853]Modular Consoles Reloaded[/url]:[/b] Circuitboard (VT08) adapts automatically to wide, tall, and modular displays.
+		[/list]
+
+		[h2]Requirements[/h2]
+		Requires [url=https://github.com/StationeersLaunchPad/StationeersLaunchPad]StationeersLaunchPad[/url] (and BepInEx). Subscribing on Steam alone will not load this mod.
+
+		[h2]Bug Reports &amp; Contributions[/h2]
+		Source, bug reports, and pull requests live on [url=https://github.com/AelitaStyles/stationeers-vt10]GitHub[/url].
+
+		[b]AI Disclosure:[/b] Designed and tested by me with human-made assets; AI is only used for C# coding assistance and every line is reviewed. If it breaks, yell at me and I'll fix it.
+	</Description>
+	<ChangeLog>
+		[h3]Version 1.0.0:[/h3]
+		[list]
+		[*]Initial release
+		[/list]
+	</ChangeLog>
+	<WorkshopHandle>3867287695</WorkshopHandle>
+	<Tags>
+		<Tag>Mod</Tag>
+	</Tags>
+	<Dependencies />
+	<LoadBefore />
+	<LoadAfter />
+</ModMetadata>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<PropertyGroup>
+		<ModID>stationeers-vt10</ModID>
+		<AssemblyName>Vt10</AssemblyName>
+		<Description>Standalone phosphor CRT terminal boards (Motherboard VT10 and Circuitboard VT08) with port-mapped IC10 serial I/O and variable-length STR() strings.</Description>
+		<StationeersDirectory></StationeersDirectory>
+	</PropertyGroup>
+</Project>

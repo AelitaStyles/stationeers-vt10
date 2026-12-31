@@ -1,0 +1,6 @@
+<Project>
+	<PropertyGroup>
+		<StationeersBuildKitDir Condition="'$(StationeersBuildKitDir)' == ''">$(MSBuildThisFileDirectory)../stationeers-buildkit</StationeersBuildKitDir>
+	</PropertyGroup>
+	<Import Project="$(StationeersBuildKitDir)/StationeersBuildKit.Analyzers.props" />
+</Project>

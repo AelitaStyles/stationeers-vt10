@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright (c) 2026 Aelita Styles
+  SPDX-License-Identifier: MIT
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="../../stationeers-testkit/StationeersTestKit.props" />
+
+	<ItemGroup>
+		<Compile Include="../../stationeers-modkit/src/Core/StationeersHash.cs" Link="Production/ModKit/StationeersHash.cs" />
+		<Compile Include="../../stationeers-modkit/src/Storage/PayloadEncoding.cs" Link="Production/ModKit/PayloadEncoding.cs" />
+		<Compile Include="../../stationeers-uikit/src/Core/UiTextFormatter.NoParse.cs" Link="Production/UiKit/UiTextFormatter.NoParse.cs" />
+		<Compile Include="../src/Core/Vt10ThemePalette.cs" Link="Production/Vt10ThemePalette.cs" />
+		<Compile Include="../src/Core/Vt10StringTable.cs" Link="Production/Vt10StringTable.cs" />
+		<Compile Include="../src/Core/Vt10TerminalState.cs" Link="Production/Vt10TerminalState.cs" />
+		<Compile Include="../src/Core/Vt10TerminalState.Serialization.cs" Link="Production/Vt10TerminalState.Serialization.cs" />
+		<Compile Include="../src/Core/Vt10Protocol.cs" Link="Production/Vt10Protocol.cs" />
+		<Compile Include="../src/Core/Vt10RichTextRenderer.cs" Link="Production/Vt10RichTextRenderer.cs" />
+	</ItemGroup>
+</Project>

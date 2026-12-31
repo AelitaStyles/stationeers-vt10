@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright (c) 2026 Aelita Styles
+  SPDX-License-Identifier: MIT
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="Vt10.props" />
+	<PropertyGroup>
+		<StationeersBuildKitDir Condition="'$(StationeersBuildKitDir)' == ''">../stationeers-buildkit</StationeersBuildKitDir>
+	</PropertyGroup>
+	<Import Project="$(StationeersBuildKitDir)/StationeersBuildKit.Mod.props" />
+	<PropertyGroup>
+		<StationeersModKitDir Condition="'$(StationeersModKitDir)' == ''">../stationeers-modkit</StationeersModKitDir>
+		<StationeersPrefabKitDir Condition="'$(StationeersPrefabKitDir)' == ''">../stationeers-prefabkit</StationeersPrefabKitDir>
+		<StationeersPrefabKitAssets>false</StationeersPrefabKitAssets>
+		<StationeersUiKitDir Condition="'$(StationeersUiKitDir)' == ''">../stationeers-uikit</StationeersUiKitDir>
+		<StationeersScreenKitDir Condition="'$(StationeersScreenKitDir)' == ''">../stationeers-screenkit</StationeersScreenKitDir>
+	</PropertyGroup>
+	<Import Project="$(StationeersModKitDir)/StationeersModKit.props" Condition="Exists('$(StationeersModKitDir)/StationeersModKit.props')" />
+	<Import Project="$(StationeersPrefabKitDir)/StationeersPrefabKit.props" Condition="Exists('$(StationeersPrefabKitDir)/StationeersPrefabKit.props')" />
+	<Import Project="$(StationeersUiKitDir)/StationeersUiKit.props" Condition="Exists('$(StationeersUiKitDir)/StationeersUiKit.props')" />
+	<Import Project="$(StationeersScreenKitDir)/StationeersScreenKit.props" Condition="Exists('$(StationeersScreenKitDir)/StationeersScreenKit.props')" />
+	<Target Name="CheckStationeersKits" BeforeTargets="BeforeBuild">
+		<Error Condition="!Exists('$(StationeersModKitDir)/StationeersModKit.props')" Text="Could not find StationeersModKit at '$(StationeersModKitDir)'. Clone stationeers-modkit beside this repo or pass -p:StationeersModKitDir=/path/to/stationeers-modkit." />
+		<Error Condition="!Exists('$(StationeersPrefabKitDir)/StationeersPrefabKit.props')" Text="Could not find StationeersPrefabKit at '$(StationeersPrefabKitDir)'. Clone stationeers-prefabkit beside this repo or pass -p:StationeersPrefabKitDir=/path/to/stationeers-prefabkit." />
+		<Error Condition="!Exists('$(StationeersUiKitDir)/StationeersUiKit.props')" Text="Could not find StationeersUiKit at '$(StationeersUiKitDir)'. Clone stationeers-uikit beside this repo or pass -p:StationeersUiKitDir=/path/to/stationeers-uikit." />
+	</Target>
+	<PropertyGroup>
+		<!-- Krafs.Publicizer and MonoMod.Utils both define IgnoresAccessChecksToAttribute. -->
+		<NoWarn>$(NoWarn);CS0436</NoWarn>
+	</PropertyGroup>
+</Project>
