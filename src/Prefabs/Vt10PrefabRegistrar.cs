@@ -29,7 +29,8 @@ internal static class Vt10PrefabRegistrar {
 		sourceName: Vt10SourceName,
 		prefabName: Vt10PrefabName,
 		displayName: Vt10DisplayName,
-		description: "Full 40x14 serial terminal for Computers with six soft-keys, a command prompt, and port-mapped IC10 I/O.",
+		description: "Low-cost Recatek 40x14 serial terminal for desktop Computers with six soft-keys, a command prompt, and two-way IC10 port I/O.\n"
+			+ $"{{LINK:{Vt10StationpediaRegistrar.GuideKey};Recatek VT Terminals}}",
 		accentHue: null,
 		thumbnailName: "MotherboardVT10_Thumb",
 		tier: MachineTier.TierOne,
@@ -41,7 +42,8 @@ internal static class Vt10PrefabRegistrar {
 	private static readonly CircuitboardPrefabRegistrar<Vt08Circuitboard> Vt08Registrar = new(
 		prefabName: Vt08PrefabName,
 		displayName: Vt08DisplayName,
-		description: "Compact 32x10 serial terminal for Consoles with six soft-keys and port-mapped IC10 I/O.",
+		description: "Compact Recatek 32x10 serial terminal for Consoles with six soft-keys and two-way IC10 port I/O.\n"
+			+ $"{{LINK:{Vt10StationpediaRegistrar.GuideKey};Recatek VT Terminals}}",
 		pcbAccentHue: null,
 		thumbnailName: "CircuitboardVT08_Thumb",
 		tier: MachineTier.TierOne,

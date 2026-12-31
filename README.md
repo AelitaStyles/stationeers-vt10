@@ -1,20 +1,21 @@
 # VT10
 
-Standalone serial terminal boards for Stationeers, driven directly from IC10 via port-mapped `put`/`get`/`clr` instructions and variable-length `STR("...")` literals.
-
-Works completely standalone on vanilla Computers and Consoles (1x1, 1x2, 2x1, Large Console, Modular Console) with no external mod dependencies beyond BepInEx and StationeersLaunchPad.
+Standalone IC10 serial terminal boards for Stationeers using port-mapped `put`/`get`/`clr` I/O and variable-length `STR("...")` literals. Requires only BepInEx and StationeersLaunchPad.
 
 ## Hardware
 
-Craft both boards at a Tier 1 Electronics Printer:
+Tier 1 Electronics Printer:
 
-- **Motherboard (VT10)** (`MotherboardVT10`): Slots into vanilla Computers. Provides a 40x14 monochrome serial terminal, 6 clickable soft-keys (`F1`-`F6`), a `CMD` input prompt, and a header `CLR` button.
-- **Circuitboard (VT08)** (`CircuitboardVT08`): Slots into vanilla, Large, and Modular Consoles. Provides a compact 32x10 monochrome serial terminal, 6 clickable soft-keys (`F1`-`F6`), and a header `CLR` button.
+- **Motherboard (VT10)** (`MotherboardVT10`): Desktop Computers. 40x14 monochrome terminal, six soft-keys (`F1`-`F6`), command prompt, `CLR`.
+- **Circuitboard (VT08)** (`CircuitboardVT08`): Standard, Large, and Modular Consoles. 32x10 monochrome terminal, six soft-keys (`F1`-`F6`), `CLR`.
+
+Stationpedia reference is registered under `Recatek VT Terminals`.
 
 ## Variable-Length `STR("...")`
 
-- Strings of 6 characters or fewer run vanilla `ProgrammableChip.PackAscii6` untouched so vanilla LEDs, chips, and saves remain unaffected; `\n`, `\t`, and `\\` are unescaped consistently when resolved by VT10/VT08 terminals.
-- Strings of 7 to 256 ASCII characters unescape `\n`, `\t`, and `\\`, intern deterministically into `Vt10StringTable` with a collision-checked 32-bit FNV-1a handle, and encode into an exact IEEE-754 integer tag disjoint from 48-bit vanilla packing. Note: `#` starts an IC10 comment even inside `STR("...")` and cannot appear inside string literals.
+- `<= 6` chars: vanilla `ProgrammableChip.PackAscii6` unchanged; `\n`, `\t`, and `\\` unescape on terminal resolution.
+- `7..256` ASCII chars: unescapes `\n`, `\t`, and `\\`, interns in `Vt10StringTable` with a collision-checked 32-bit FNV-1a handle, and encodes into an IEEE-754 integer tag (`0x0001_5000_0000_0000 | id`, disjoint from 48-bit vanilla packing and `< 10^15` for Mono `G15` round-tripping).
+- `#` still begins an IC10 comment and cannot appear inside `STR("...")`.
 
 ## IC10 Port Map
 
@@ -45,10 +46,10 @@ Craft both boards at a Tier 1 Electronics Printer:
 - `36`: Screen column count (`40` on VT10, `32` on VT08).
 - `37`: Screen row count (`14` on VT10, `10` on VT08).
 
-### Logic Shorthand (`l` / `s` on hosting Computer or Console)
+### Logic Shorthand (`l` / `s` on host Computer or Console)
 
 - Read: `Setting` (port 20), `Mode` (port 21), `Activate` (port 22).
-- Write: `Setting` (`PRINTLN`), `ClearMemory` (non-zero clears), `Activate` (`0` acknowledges RX event).
+- Write: `Setting` (`PRINTLN`), `ClearMemory` (non-zero clears), `Activate` (`0` = ACK).
 
 ## Building & Testing
 

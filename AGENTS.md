@@ -1,7 +1,7 @@
 # VT10: Agent Notes
 
 ## Overview
-Standalone Stationeers mod providing two Tier 1 phosphor CRT serial terminal boards (`MotherboardVT10` and `CircuitboardVT08`), variable-length IC10 `STR("...")` interning, port-mapped `put`/`get`/`clr` I/O, and a public reflection-friendly soft-compat API (`Vt10Api`) for embedding VT10 inside third-party workstation mods such as Bureaucracy.
+Standalone Stationeers mod providing two Tier 1 monochrome serial terminal boards (`MotherboardVT10` and `CircuitboardVT08`), variable-length IC10 `STR("...")` interning, port-mapped `put`/`get`/`clr` I/O, and a public reflection-friendly soft-compat API (`Vt10Api`) for embedding VT10 inside workstation mods such as Bureaucracy.
 
 ## Dependencies & Boundaries
 - **Imported kits only:** `stationeers-modkit`, `stationeers-prefabkit`, `stationeers-uikit`, plus `LaunchPadBooster`.
