@@ -6,7 +6,7 @@ Standalone IC10 serial terminal boards for Stationeers using port-mapped `put`/`
 
 Tier 1 Electronics Printer:
 
-- **Motherboard (VT10)** (`MotherboardVT10`): Desktop Computers. 40x14 monochrome terminal, six soft-keys (`F1`-`F6`), command prompt, `CLR`.
+- **Motherboard (VT10)** (`MotherboardVT10`): Desktop Computers. 52x14 monochrome terminal, six soft-keys (`F1`-`F6`), command prompt, `CLR`.
 - **Circuitboard (VT08)** (`CircuitboardVT08`): Standard, Large, and Modular Consoles. 32x10 monochrome terminal, six soft-keys (`F1`-`F6`), `CLR`.
 
 Stationpedia reference is registered under `Recatek VT Terminals`.
@@ -43,7 +43,7 @@ Stationpedia reference is registered under `Recatek VT Terminals`.
 - `24`: `HASH("first_word")` of last submitted command.
 - `25`: Count of raw packed 6-byte ASCII chunks (`0..10`).
 - `26..35`: Packed 6-byte big-endian ASCII chunks of last command.
-- `36`: Screen column count (`40` on VT10, `32` on VT08).
+- `36`: Screen column count (`52` on VT10, `32` on VT08).
 - `37`: Screen row count (`14` on VT10, `10` on VT08).
 
 ### Logic Shorthand (`l` / `s` on host Computer or Console)

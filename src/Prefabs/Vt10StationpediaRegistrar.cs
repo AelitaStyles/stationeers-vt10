@@ -48,12 +48,12 @@ internal static class Vt10StationpediaRegistrar {
 	private static void AppendHardwareSection(StringBuilder sb) {
 		sb.AppendLine("<b>Hardware</b>");
 		sb.Append("- ").Append(PrefabStationpedia.ThingLink(Vt10PrefabRegistrar.Vt10PrefabName, Vt10PrefabRegistrar.Vt10DisplayName))
-			.AppendLine(": 40x14 serial terminal for desktop Computers with six soft-keys (F1-F6) and a command prompt. Laptops have no data network and cannot be addressed by IC10.");
+			.AppendLine(": 52x14 serial terminal for desktop Computers with six soft-keys (F1-F6) and a command prompt. Laptops have no data network and cannot be addressed by IC10.");
 		sb.Append("- ").Append(PrefabStationpedia.ThingLink(Vt10PrefabRegistrar.Vt08PrefabName, Vt10PrefabRegistrar.Vt08DisplayName))
 			.AppendLine(": 32x10 serial terminal for Consoles with six soft-keys (F1-F6).");
 		if (Prefab.Find<Thing>(PcMotherboardPrefabName) != null) {
 			sb.Append("- ").Append(PrefabStationpedia.ThingLink(PcMotherboardPrefabName, "PC Motherboard"))
-				.Append(": Desktop Computers running rOS also host a 40x14 VT10 terminal ({LINK:")
+				.Append(": Desktop Computers running rOS also host a 52x14 VT10 terminal ({LINK:")
 				.Append(RosGuidePageKey)
 				.AppendLine(";Recatek Workstations}).");
 		}
@@ -85,7 +85,7 @@ internal static class Vt10StationpediaRegistrar {
 		sb.AppendLine("24 HASH       HASH(\"first_word\") of last command.");
 		sb.AppendLine("25 CHUNKS     Count of raw 6-byte ASCII chunks in last command (0..10).");
 		sb.AppendLine("26..35        Raw packed 6-byte big-endian ASCII chunks of last command.");
-		sb.AppendLine("36 COLS       Screen columns (40 on VT10, 32 on VT08).");
+		sb.AppendLine("36 COLS       Screen columns (52 on VT10, 32 on VT08).");
 		sb.AppendLine("37 ROWS       Screen rows (14 on VT10, 10 on VT08).");
 		sb.AppendLine();
 		sb.AppendLine("<b>Logic Shorthand (l / s on Computer or Console)</b>");

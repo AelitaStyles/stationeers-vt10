@@ -15,7 +15,7 @@ using UnityEngine;
 namespace Vt10;
 
 /// <summary>
-/// Computer motherboard driving <c>MotherboardVT10</c>: 40x14 phosphor CRT terminal,
+/// Computer motherboard driving <c>MotherboardVT10</c>: 52x14 phosphor CRT terminal,
 /// six clickable soft-keys (<c>F1</c>-<c>F6</c>), and command prompt bar.
 /// </summary>
 public sealed class Vt10Motherboard : Motherboard, IVt10TerminalHost {

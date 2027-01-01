@@ -100,7 +100,7 @@ public sealed class Vt10TerminalStateTests {
 
 	[Fact]
 	public void RxQueue_HandlesSoftKeysCommandsAndAckSequencing() {
-		Vt10TerminalState term = new(40, 14);
+		Vt10TerminalState term = new(Vt10TerminalState.Vt10Cols, Vt10TerminalState.Vt10Rows);
 		term.EnqueueSoftKey(3);
 		term.EnqueueCommand("temp 293.15");
 		term.EnqueueCommand("42");
@@ -229,5 +229,26 @@ public sealed class Vt10TerminalStateTests {
 		Assert.Equal("    X   ", term.GetRowText(1));
 		Assert.Equal(1, term.CursorRow);
 		Assert.Equal(5, term.CursorCol);
+	}
+
+	[Fact]
+	public void SavePayload_MigratesLegacy40x14GridInto52x14RowByRow() {
+		Vt10TerminalState legacy = new(40, 14);
+		legacy.WriteText("ROW ZERO TEXT", appendNewline: true);
+		legacy.WriteText("ROW ONE TEXT", appendNewline: false);
+		string exportedWithDims = legacy.ExportSavePayload();
+
+		// Strip the appended ",40,14" from the format header to simulate a pre-52x14 v2 payload.
+		string[] parts = exportedWithDims.Split('|');
+		string[] fmt = parts[3].Split(',');
+		parts[3] = $"{fmt[0]},{fmt[1]},{fmt[2]},{fmt[3]}";
+		string legacyPayload = string.Join("|", parts);
+
+		Vt10TerminalState migrated = new(Vt10TerminalState.Vt10Cols, Vt10TerminalState.Vt10Rows);
+		Assert.True(migrated.ImportSavePayload(legacyPayload));
+		Assert.Equal(52, migrated.Cols);
+		Assert.StartsWith("ROW ZERO TEXT", migrated.GetRowText(0));
+		Assert.StartsWith("ROW ONE TEXT", migrated.GetRowText(1));
+		Assert.Equal(new string(' ', 52), migrated.GetRowText(2));
 	}
 }

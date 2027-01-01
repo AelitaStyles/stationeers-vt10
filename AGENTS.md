@@ -16,7 +16,7 @@ Standalone Stationeers mod providing two Tier 1 monochrome serial terminal board
   - `Vt10RichTextRenderer.cs`: run-length TMP rich-text renderer with `<mspace>` and `<noparse>` escaping.
 - `src/Boards/`:
   - `IVt10TerminalHost.cs`, `Vt10HostRegistry.cs` (lock-free `ConcurrentDictionary` resolution for off-thread IC10 hooks), `ExternalVt10Host.cs`.
-  - `Vt10Motherboard.cs` / `Vt10MotherboardSaveData.cs` (cloned from `MotherboardLogic`, Computers only, 40x14 + CMD prompt + header `CLR`; vanilla Laptops have no `DataCableNetwork` and cannot be addressed by IC10).
+  - `Vt10Motherboard.cs` / `Vt10MotherboardSaveData.cs` (cloned from `MotherboardLogic`, Computers only, 52x14 + CMD prompt + header `CLR`; vanilla Laptops have no `DataCableNetwork` and cannot be addressed by IC10).
   - `Vt08Circuitboard.cs` / `Vt08CircuitboardSaveData.cs` (`ManagedCircuitboardHost` cloned from `CircuitboardGasDisplay`, 32x10 + header `CLR`, `blockConfigMode: true`).
 - `src/Patches/`:
   - `PackAscii6Patches.cs`: Harmony prefix on `ProgrammableChip.PackAscii6` (leaves `<= 6` chars untouched on vanilla path).

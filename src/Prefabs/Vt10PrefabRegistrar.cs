@@ -29,7 +29,7 @@ internal static class Vt10PrefabRegistrar {
 		sourceName: Vt10SourceName,
 		prefabName: Vt10PrefabName,
 		displayName: Vt10DisplayName,
-		description: "Low-cost Recatek 40x14 serial terminal for desktop Computers with six soft-keys, a command prompt, and two-way IC10 port I/O.\n"
+		description: "Low-cost Recatek 52x14 serial terminal for desktop Computers with six soft-keys, a command prompt, and two-way IC10 port I/O.\n"
 			+ $"{{LINK:{Vt10StationpediaRegistrar.GuideKey};Recatek VT Terminals}}",
 		accentHue: null,
 		thumbnailName: "MotherboardVT10_Thumb",

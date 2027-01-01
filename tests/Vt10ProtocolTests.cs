@@ -21,7 +21,7 @@ public sealed class Vt10ProtocolTests : IDisposable {
 	public void WriteAndReadPorts_ExerciseFullTxRxContract() {
 		Vt10TerminalState term = new(Vt10TerminalState.Vt10Cols, Vt10TerminalState.Vt10Rows);
 
-		Assert.Equal(40.0, Vt10Protocol.ReadPort(term, Vt10Protocol.PortCols));
+		Assert.Equal(52.0, Vt10Protocol.ReadPort(term, Vt10Protocol.PortCols));
 		Assert.Equal(14.0, Vt10Protocol.ReadPort(term, Vt10Protocol.PortRows));
 
 		double titleHandle = Vt10StringTable.Intern("PENUMBRA AIRLOCK");
@@ -53,7 +53,7 @@ public sealed class Vt10ProtocolTests : IDisposable {
 
 		// Clear port.
 		Vt10Protocol.WritePort(term, Vt10Protocol.PortClear, 1);
-		Assert.Equal(new string(' ', 40), term.GetRowText(0));
+		Assert.Equal(new string(' ', 52), term.GetRowText(0));
 	}
 
 	[Fact]

@@ -6,14 +6,14 @@
 	<ModID>stationeers-vt10</ModID>
 	<Name>VT10</Name>
 	<Author>Snowy</Author>
-	<Version>1.0.1</Version>
+	<Version>1.0.2</Version>
 	<Description>[h1]VT10[/h1]
 
 		Standalone IC10 serial terminals for Computers and Consoles with soft-keys, typed commands, and long strings. Supports singleplayer and multiplayer.
 
 		[h2]Features[/h2]
 		[list]
-		[*][b]Motherboard (VT10):[/b] Tier 1 Electronics Printer (Computers). 40x14 terminal, six soft-keys (F1 to F6), and command prompt.
+		[*][b]Motherboard (VT10):[/b] Tier 1 Electronics Printer (Computers). 52x14 terminal, six soft-keys (F1 to F6), and command prompt.
 		[*][b]Circuitboard (VT08):[/b] Tier 1 Electronics Printer (Consoles). 32x10 terminal and six soft-keys (F1 to F6).
 		[*][b]Two-Way IC10 I/O:[/b] Write text, formatted numbers, progress bars, text colours, and inverse highlights via put; label F1 to F6 dynamically; read soft-key clicks, commands, and numeric arguments via get (plus l/s shorthand).
 		[*][b]Long STR("...") Strings:[/b] Strings up to 6 characters use vanilla packing unchanged. Longer ASCII literals up to 256 characters (with \n, \t, and \\ escapes) print directly on VT terminals.
@@ -35,6 +35,14 @@
 		[b]AI Disclosure:[/b] Designed and tested by me with human-made assets; AI is only used for C# coding assistance and every line is reviewed. If it breaks, yell at me and I'll fix it.
 	</Description>
 	<ChangeLog>
+		[h3]Version 1.0.2:[/h3]
+		[list]
+		[*]Expanded VT10 to 52x14 with automatic migration for existing 40x14 saves
+		[*]Lifted the CRT font-size cap so terminal text scales cleanly to fill Computers and wide Consoles
+		[*]Formatted soft-key buttons as [F1] LABEL so the key prefix no longer blends into the label
+		[*]Fixed VT10 screens shifting left inside wide computer bezels such as Modular Consoles Reloaded
+		[/list]
+
 		[h3]Version 1.0.1:[/h3]
 		[list]
 		[*]Expanded the in-game Stationpedia guide (Recatek VT Terminals) and linked it from both VT10 and VT08 item descriptions

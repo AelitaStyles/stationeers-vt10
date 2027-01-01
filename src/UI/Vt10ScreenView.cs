@@ -118,12 +118,14 @@ internal sealed class Vt10ScreenView : IDisposable {
 
 	private void UpdateSoftKeys(Vt10RenderSnapshot snap) {
 		bool anyVisible = false;
+		string keyHex = ColorUtility.ToHtmlStringRGB(Vt10UiPalette.Muted);
 		for (int i = 0; i < Vt10TerminalState.SoftKeyCount; i++) {
 			string label = snap.SoftKeys[i];
 			bool visible = !string.IsNullOrEmpty(label);
 			_w.SoftKeyButtons[i].gameObject.SetActive(visible);
 			if (visible) {
-				_w.SoftKeyLabels[i].text = $"F{i + 1}:{label}";
+				string safeLabel = UiTextFormatter.EscapeRichText(label);
+				UiPrimitives.SetTextIfChanged(_w.SoftKeyLabels[i], $"<color=#{keyHex}>[F{i + 1}]</color> {safeLabel}");
 				anyVisible = true;
 			}
 		}
@@ -251,6 +253,9 @@ internal static class Vt10CrtWellBuilder {
 }
 
 internal sealed class Vt10GridFontFitter : MonoBehaviour {
+	private const float MinFontSize = 7f;
+	private const float MaxFontSize = 48f;
+
 	private TextMeshProUGUI _target;
 	private int _cols;
 	private int _rows;
@@ -262,6 +267,8 @@ internal sealed class Vt10GridFontFitter : MonoBehaviour {
 		Fit();
 	}
 
+	private void OnEnable() => Fit();
+
 	private void OnRectTransformDimensionsChange() => Fit();
 
 	private void Fit() {
@@ -272,10 +279,9 @@ internal sealed class Vt10GridFontFitter : MonoBehaviour {
 		if (rect.width <= 1f || rect.height <= 1f) {
 			return;
 		}
-		float maxSize = _cols >= Vt10TerminalState.Vt10Cols ? 13f : 14f;
 		float byWidth = rect.width / (_cols * 0.62f);
-		float byHeight = rect.height / (_rows * 1.20f);
-		float fitted = Mathf.Floor(Mathf.Clamp(Mathf.Min(byWidth, byHeight), 7f, maxSize) * 2f) * 0.5f;
+		float byHeight = rect.height / (_rows * 1.15f);
+		float fitted = Mathf.Floor(Mathf.Clamp(Mathf.Min(byWidth, byHeight), MinFontSize, MaxFontSize) * 2f) * 0.5f;
 		if (Mathf.Abs(_target.fontSize - fitted) > 0.01f) {
 			_target.fontSize = fitted;
 		}
@@ -305,6 +311,7 @@ internal static class Vt10ScreenControlBuilder {
 			TextMeshProUGUI label = btn.GetComponentInChildren<TextMeshProUGUI>(true);
 			if (label != null) {
 				UiAssets.ApplyCleanFont(label);
+				label.richText = true;
 				label.color = Vt10UiPalette.Primary;
 			}
 

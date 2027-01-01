@@ -38,6 +38,8 @@ public sealed class Vt10NetworkSnapshot {
 
 public sealed partial class Vt10TerminalState {
 	private const byte ValidAttrMask = Vt10ThemePalette.AttrColourMask | Vt10ThemePalette.AttrInverseFlag;
+	private const int LegacyVt10Cols = 40;
+	private const int LegacyVt10Rows = 14;
 
 	/// <summary>
 	/// Exports the theme, cursor, formatting settings, soft-key labels, and screen buffer
@@ -60,6 +62,10 @@ public sealed partial class Vt10TerminalState {
 			sb.Append(_currentAttr);
 			sb.Append(',');
 			sb.Append(_pendingWrap ? '1' : '0');
+			sb.Append(',');
+			sb.Append(Cols);
+			sb.Append(',');
+			sb.Append(Rows);
 			for (int i = 0; i < SoftKeyCount; i++) {
 				sb.Append('|');
 				sb.Append(PayloadEncoding.Encode(_softKeys[i]));
@@ -96,10 +102,12 @@ public sealed partial class Vt10TerminalState {
 		int barWidth = 12;
 		byte currentAttr = 0;
 		bool pendingWrap = false;
+		int savedCols = 0;
+		int savedRows = 0;
 		int keyOffset = 3;
 
 		if (isV2) {
-			ParseFormatHeader(parts[3], out precision, out barWidth, out currentAttr, out pendingWrap);
+			ParseFormatHeader(parts[3], out precision, out barWidth, out currentAttr, out pendingWrap, out savedCols, out savedRows);
 			keyOffset = 4;
 		}
 
@@ -116,7 +124,7 @@ public sealed partial class Vt10TerminalState {
 		}
 
 		lock (_gate) {
-			ApplyGridStateLocked(Vt10ThemePalette.Clamp(themeInt), row, col, pendingWrap, keys, rawCells);
+			ApplyGridStateLocked(Vt10ThemePalette.Clamp(themeInt), row, col, pendingWrap, keys, rawCells, savedCols, savedRows);
 			_precision = Clamp(precision, -1, 4);
 			_barWidth = Clamp(barWidth, 4, 36);
 			_currentAttr = (byte)(currentAttr & ValidAttrMask);
@@ -165,7 +173,9 @@ public sealed partial class Vt10TerminalState {
 		int cursorCol,
 		bool pendingWrap,
 		string[] softKeys,
-		byte[] encodedCells
+		byte[] encodedCells,
+		int sourceCols = 0,
+		int sourceRows = 0
 	) {
 		_theme = theme;
 		_cursorRow = Clamp(cursorRow, 0, Rows - 1);
@@ -175,7 +185,7 @@ public sealed partial class Vt10TerminalState {
 			string label = softKeys != null && i < softKeys.Length ? softKeys[i] : string.Empty;
 			_softKeys[i] = SanitiseSoftKeyLabel(label);
 		}
-		DecodeCellsLocked(encodedCells);
+		DecodeCellsLocked(encodedCells, sourceCols, sourceRows);
 	}
 
 	private byte[] EncodeCellsLocked() {
@@ -202,7 +212,7 @@ public sealed partial class Vt10TerminalState {
 		return result;
 	}
 
-	private void DecodeCellsLocked(byte[] encoded) {
+	private void DecodeCellsLocked(byte[] encoded, int sourceCols, int sourceRows) {
 		for (int i = 0; i < _chars.Length; i++) {
 			_chars[i] = ' ';
 			_attrs[i] = 0;
@@ -210,19 +220,54 @@ public sealed partial class Vt10TerminalState {
 		if (encoded == null || encoded.Length < 3) {
 			return;
 		}
-		int cellIdx = 0;
+
+		ResolveSourceGridDimensions(encoded, ref sourceCols, ref sourceRows);
+
+		int srcIdx = 0;
+		int srcTotal = sourceCols * sourceRows;
 		int pos = 0;
-		while (pos + 2 < encoded.Length && cellIdx < _chars.Length) {
+		while (pos + 2 < encoded.Length && srcIdx < srcTotal) {
 			int run = encoded[pos++];
 			byte chByte = encoded[pos++];
 			byte attr = encoded[pos++];
 			char ch = chByte >= 0x20 && chByte <= 0x7E ? (char)chByte : ' ';
-			for (int k = 0; k < run && cellIdx < _chars.Length; k++) {
-				_chars[cellIdx] = ch;
-				_attrs[cellIdx] = attr;
-				cellIdx++;
+			srcIdx = WriteDecodedRunLocked(srcIdx, srcTotal, sourceCols, run, ch, attr);
+		}
+	}
+
+	private void ResolveSourceGridDimensions(byte[] encoded, ref int sourceCols, ref int sourceRows) {
+		if (sourceCols > 0 && sourceRows > 0) {
+			return;
+		}
+		if (Cols == Vt10Cols && Rows == LegacyVt10Rows && CountEncodedCells(encoded) == LegacyVt10Cols * LegacyVt10Rows) {
+			sourceCols = LegacyVt10Cols;
+			sourceRows = LegacyVt10Rows;
+			return;
+		}
+		sourceCols = Cols;
+		sourceRows = Rows;
+	}
+
+	private int WriteDecodedRunLocked(int srcIdx, int srcTotal, int sourceCols, int run, char ch, byte attr) {
+		int end = Math.Min(srcTotal, srcIdx + run);
+		for (int idx = srcIdx; idx < end; idx++) {
+			int r = idx / sourceCols;
+			int c = idx % sourceCols;
+			if (r < Rows && c < Cols) {
+				int dstIdx = (r * Cols) + c;
+				_chars[dstIdx] = ch;
+				_attrs[dstIdx] = attr;
 			}
 		}
+		return end;
+	}
+
+	private static int CountEncodedCells(byte[] encoded) {
+		int total = 0;
+		for (int pos = 0; pos + 2 < encoded.Length; pos += 3) {
+			total += encoded[pos];
+		}
+		return total;
 	}
 
 	private static void ParseCursorHeader(string field, out int row, out int col) {
@@ -236,7 +281,9 @@ public sealed partial class Vt10TerminalState {
 		out int precision,
 		out int barWidth,
 		out byte currentAttr,
-		out bool pendingWrap
+		out bool pendingWrap,
+		out int savedCols,
+		out int savedRows
 	) {
 		string[] fmtParts = field.Split(',');
 		precision = ParseIntOrDefault(fmtParts, 0, 1);
@@ -244,6 +291,8 @@ public sealed partial class Vt10TerminalState {
 		int rawAttr = ParseIntOrDefault(fmtParts, 2, 0);
 		currentAttr = (byte)(rawAttr & ValidAttrMask);
 		pendingWrap = ParseIntOrDefault(fmtParts, 3, 0) != 0;
+		savedCols = ParseIntOrDefault(fmtParts, 4, 0);
+		savedRows = ParseIntOrDefault(fmtParts, 5, 0);
 	}
 
 	private static int ParseIntOrDefault(string[] parts, int index, int fallback) {

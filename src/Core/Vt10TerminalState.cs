@@ -54,7 +54,7 @@ public sealed class Vt10RenderSnapshot {
 /// Safe to read and write from off-thread IC10 execution callbacks.
 /// </summary>
 public sealed partial class Vt10TerminalState {
-	public const int Vt10Cols = 40;
+	public const int Vt10Cols = 52;
 	public const int Vt10Rows = 14;
 	public const int Vt08Cols = 32;
 	public const int Vt08Rows = 10;
